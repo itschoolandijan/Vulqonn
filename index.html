@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLCANO WORLD — Vulqonlar va Tabiat Hodisalari</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            magma: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            },
+            obsidian: {
+              900: '#0b0c10',
+              800: '#13151c',
+              700: '#1c1f2a',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & magma glow effects */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ea580c;
+      border-radius: 9999px;
+    }
+    .magma-glow {
+      box-shadow: 0 0 35px -5px rgba(249, 115, 22, 0.35);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .svg-hotspot:hover {
+      filter: drop-shadow(0 0 8px #f97316);
+      transform-origin: center;
+    }
+    .active-hotspot circle.ring-pulse {
+      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-obsidian-900/85 glass-card transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-red-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L8 8H16L12 2Z" fill="currentColor" opacity="0.3"/>
+              <path d="M3 20L9 9H15L21 20H3Z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 9C10 6 12 4 12 2C12 4 14 6 14 9" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-orange-600 to-red-600 dark:from-orange-400 dark:to-amber-300 bg-clip-text text-transparent">VOLCANO WORLD</span>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 hidden sm:block" data-i18n="nav_subtitle">Geologiya & Tabiat</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <a href="#volcanoes" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors" data-i18n="nav_volcanoes">Vulqonlar</a>
+          <a href="#anatomy" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors" data-i18n="nav_anatomy">Tuzilishi</a>
+          <a href="#phenomena" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors" data-i18n="nav_phenomena">Tabiat hodisalari</a>
+          <a href="#ring-of-fire" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors" data-i18n="nav_ring">Olovli halqa</a>
+          <a href="#quiz" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors" data-i18n="nav_quiz">Viktorina</a>
+        </nav>
+
+        <!-- Controls: 3 Languages + Day/Night Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Switcher (O'ZB | РУС | ENG) -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-obsidian-800 p-1 border border-slate-200 dark:border-slate-700/80" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">O'ZB</button>
+            <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">РУС</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">ENG</button>
+          </div>
+
+          <!-- Day / Night Mode Button -->
+          <button onclick="toggleTheme()" id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-amber-400 transition-all flex items-center gap-1.5" title="Kun / Tun rejimi">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="text-xs font-semibold hidden md:inline" id="theme-label">Tun</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-[85vh] flex items-center overflow-hidden">
+    <!-- Background Real Volcanic Eruption Image -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85" 
+        alt="Active Volcano Eruption Lava" 
+        class="w-full h-full object-cover object-center scale-105"
+        onerror="this.style.display='none'"
+      />
+      <!-- Gradient Overlays for readability in both Light & Dark mode -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-50 dark:from-obsidian-900 via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+          <span data-i18n="hero_badge">Yer sayyorasining olovli kuchi va tabiat mo'jizalari</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] mb-6">
+          VOLCANO <span class="bg-gradient-to-r from-orange-400 via-red-500 to-amber-400 bg-clip-text text-transparent">WORLD</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8 font-light" data-i18n="hero_desc">
+          Yer qa'ridagi qaynoq magmadan tortib, okean tubidagi zilzilalar, sunamilar, geyzerlar va qutb yog'dusigacha — sayyoramizning eng qudratli tabiat hodisalari haqida to'liq ilmiy ensiklopediya.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#volcanoes" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold shadow-xl shadow-orange-600/30 transition-all flex items-center gap-2">
+            <span data-i18n="hero_btn_explore">Vulqonlarni o'rganish</span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#phenomena" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold transition-all" data-i18n="hero_btn_phenomena">
+            Tabiat hodisalari
+          </a>
+        </div>
+
+        <!-- Quick Scientific Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900/75 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-orange-400 font-mono">~1,350</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_active">Faol vulqonlar</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/75 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-red-400 font-mono">1,200°C</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_temp">Magma harorati</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/75 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-amber-400 font-mono">75%</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_ring">Olovli halqa ulushi</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/75 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-sky-400 font-mono">80%</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_ocean">Okean osti otilishlari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMOUS VOLCANOES SECTION -->
+  <section id="volcanoes" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-orange-600 dark:text-orange-400 font-bold" data-i18n="sec_volc_tag">Dunyoning eng mashhur vulqonlari</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_volc_title">Vulqonlar Katalogi</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl" data-i18n="sec_volc_desc">
+          Sayyoramizning turli qit'alarida joylashgan eng mashhur va xavfli vulqonlarning original suratlari, balandligi va otilish tarixi bilan tanishing.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="volcano-filters">
+        <button onclick="filterVolcanoes('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-md" data-i18n="filter_all">Barchasi</button>
+        <button onclick="filterVolcanoes('active')" data-filter="active" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300" data-i18n="filter_active">Faol</button>
+        <button onclick="filterVolcanoes('dormant')" data-filter="dormant" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300" data-i18n="filter_dormant">Uxlayotgan</button>
+        <button onclick="filterVolcanoes('super')" data-filter="super" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300" data-i18n="filter_super">Supervulqon</button>
+      </div>
+    </div>
+
+    <!-- Volcano Cards Grid -->
+    <div id="volcano-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VOLCANO ANATOMY SECTION -->
+  <section id="anatomy" class="py-20 bg-slate-100/80 dark:bg-obsidian-800/60 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-orange-600 dark:text-orange-400 font-bold" data-i18n="sec_anat_tag">Interaktiv sxema</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_anat_title">Vulqonning Ichki Tuzilishi</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="sec_anat_desc">
+          Vulqon qanday ishlaydi? Quyidagi sxemadagi raqamli nuqtalarni bosing va har bir qismning vazifasini bilib oling.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Interactive Cross-Section SVG -->
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <svg viewBox="0 0 600 420" class="w-full h-auto rounded-2xl overflow-hidden" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <linearGradient id="magmaGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#facc15"/>
+              </linearGradient>
+              <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background -->
+            <rect width="600" height="420" fill="url(#skyGrad)"/>
+
+            <!-- Ash Cloud -->
+            <g opacity="0.85">
+              <circle cx="290" cy="65" r="35" fill="#64748b"/>
+              <circle cx="325" cy="55" r="42" fill="#475569"/>
+              <circle cx="255" cy="75" r="28" fill="#475569"/>
+              <circle cx="360" cy="70" r="30" fill="#64748b"/>
+              <circle cx="305" cy="95" r="26" fill="#94a3b8"/>
+            </g>
+
+            <!-- Volcanic Mountain Cone -->
+            <polygon points="60,330 265,120 335,120 540,330" fill="url(#mountainGrad)"/>
+            <!-- Stratified Rock Layers -->
+            <path d="M120 270 Q300 260 480 270" stroke="#334155" stroke-width="4" fill="none"/>
+            <path d="M170 220 Q300 212 430 220" stroke="#334155" stroke-width="4" fill="none"/>
+
+            <!-- Earth Crust -->
+            <rect x="0" y="330" width="600" height="90" fill="#0f172a"/>
+            <line x1="0" y1="330" x2="600" y2="330" stroke="#334155" stroke-width="3"/>
+
+            <!-- Magma Chamber (Bottom) -->
+            <ellipse cx="300" cy="375" rx="115" ry="34" fill="url(#magmaGrad)"/>
+
+            <!-- Main Vent (Central Conduit) -->
+            <polygon points="282,350 290,120 310,120 318,350" fill="url(#magmaGrad)"/>
+
+            <!-- Secondary Side Vent -->
+            <polygon points="310,255 415,215 422,223 312,268" fill="url(#magmaGrad)"/>
+
+            <!-- Lava Flow down slope -->
+            <path d="M265 120 Q235 160 210 190 T155 255" stroke="#f97316" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M335 120 Q360 155 385 185" stroke="#fb923c" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+            <!-- Interactive Hotspots -->
+            <!-- 1. Magma Chamber -->
+            <g class="svg-hotspot" onclick="selectAnatomy(0)" id="spot-0">
+              <circle cx="300" cy="375" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="300" cy="375" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="300" y="380" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">1</text>
+            </g>
+
+            <!-- 2. Main Vent -->
+            <g class="svg-hotspot" onclick="selectAnatomy(1)" id="spot-1">
+              <circle cx="300" cy="240" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="300" cy="240" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="300" y="245" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">2</text>
+            </g>
+
+            <!-- 3. Crater -->
+            <g class="svg-hotspot" onclick="selectAnatomy(2)" id="spot-2">
+              <circle cx="300" cy="122" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="300" cy="122" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="300" y="127" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">3</text>
+            </g>
+
+            <!-- 4. Lava Flow -->
+            <g class="svg-hotspot" onclick="selectAnatomy(3)" id="spot-3">
+              <circle cx="205" cy="195" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="205" cy="195" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="205" y="200" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">4</text>
+            </g>
+
+            <!-- 5. Ash & Gas Cloud -->
+            <g class="svg-hotspot" onclick="selectAnatomy(4)" id="spot-4">
+              <circle cx="330" cy="58" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="330" cy="58" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="330" y="63" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">5</text>
+            </g>
+
+            <!-- 6. Secondary Cone / Vent -->
+            <g class="svg-hotspot" onclick="selectAnatomy(5)" id="spot-5">
+              <circle cx="420" cy="218" r="18" fill="#f97316" opacity="0.35" class="ring-pulse"/>
+              <circle cx="420" cy="218" r="13" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="420" y="223" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">6</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Anatomy Explanation Panel -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="anatomy-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+            <!-- Buttons rendered by JS -->
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-obsidian-900 border border-orange-500/30 shadow-xl magma-glow">
+            <div class="flex items-center gap-3 mb-4">
+              <span id="anat-badge" class="w-9 h-9 rounded-xl bg-orange-600 text-white font-bold flex items-center justify-center text-lg">1</span>
+              <h3 id="anat-title" class="text-xl sm:text-2xl font-extrabold">Magma o'chog'i</h3>
+            </div>
+            <p id="anat-desc" class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Yer po'stlog'ining chuqur qismida (odatda 1–10 km chuqurlikda) erigan tog' jinslari to'planadigan ulkan yer osti havzasi. Bosim haddan tashqari oshganda magma yuqoriga intiladi.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/40 text-xs sm:text-sm text-orange-800 dark:text-orange-300 font-medium" id="anat-fact">
+              💡 Harorati: 700°C dan 1,300°C gacha yetadi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATURAL PHENOMENA SECTION -->
+  <section id="phenomena" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-bold" data-i18n="sec_phen_tag">Yer va atmosfera hodisalari</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_phen_title">Qudratli Tabiat Hodisalari</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="sec_phen_desc">
+        Vulqonlar bilan chambarchas bog'liq bo'lgan geologik jarayonlar hamda atmosferadagi eng hayratlanarli tabiiy hodisalar.
+      </p>
+    </div>
+
+    <div id="phenomena-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- PACIFIC RING OF FIRE & ERUPTION TYPES -->
+  <section id="ring-of-fire" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=80" alt="Earth Tectonics" class="w-full h-full object-cover" onerror="this.style.display='none'"/>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-mono uppercase tracking-wider mb-4" data-i18n="ring_tag">Geologik mintaqa</span>
+          <h2 class="text-3xl sm:text-5xl font-black mb-5 leading-tight" data-i18n="ring_title">Tinch Okeani "Olovli Halqasi"</h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6" data-i18n="ring_desc">
+            Tinch okeani havzasi bo'ylab 40,000 km masofaga cho'zilgan taqa shaklidagi seysmik zona. Dunyodagi barcha faol vulqonlarning 75% dan ortig'i va kuchli zilzilalarning 90% aynan shu hududda sodir bo'ladi.
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <h4 class="font-bold text-orange-400 mb-1" data-i18n="ring_point1_title">Tektonik plitalar to'qnashuvi</h4>
+              <p class="text-sm text-slate-300" data-i18n="ring_point1_desc">Tinch okeani plitasi qo'shni kontinental plitalar ostiga kirib borishi (subduksiya) natijasida magma hosil bo'ladi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <h4 class="font-bold text-amber-400 mb-1" data-i18n="ring_point2_title">450+ Vulqon zanjiri</h4>
+              <p class="text-sm text-slate-300" data-i18n="ring_point2_desc">Yaponiya, Indoneziya, Filippin, Kamchatka, Alyaska, Chili va Yangi Zelandiya shu halqa ichida joylashgan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eruption Types Comparison Cards -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-md">
+          <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+            <span data-i18n="eruption_types_title">Vulqon Otilish Turlari</span>
+          </h3>
+          <div class="space-y-4" id="eruption-types-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE KNOWLEDGE QUIZ -->
+  <section id="quiz" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-orange-600 dark:text-orange-400 font-bold" data-i18n="quiz_tag">Bilimingizni sinang</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="quiz_title">Interaktiv Viktorina</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="quiz_desc">Vulqonlar va tabiat hodisalari haqida nechog'lik ko'p bilasiz? 5 ta savolga javob bering!</p>
+    </div>
+
+    <div class="bg-white dark:bg-obsidian-800 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-700/80 shadow-xl" id="quiz-container">
+      <!-- Quiz rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-black">V</div>
+        <div>
+          <span class="font-black text-lg tracking-tight">VOLCANO WORLD</span>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="footer_desc">Vulqonlar va tabiat hodisalari bo'yicha ta'limiy portal.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-600 dark:text-slate-400">
+        <a href="#volcanoes" class="hover:text-orange-500" data-i18n="nav_volcanoes">Vulqonlar</a>
+        <a href="#anatomy" class="hover:text-orange-500" data-i18n="nav_anatomy">Tuzilishi</a>
+        <a href="#phenomena" class="hover:text-orange-500" data-i18n="nav_phenomena">Tabiat hodisalari</a>
+        <a href="#quiz" class="hover:text-orange-500" data-i18n="nav_quiz">Viktorina</a>
+      </div>
+
+      <div class="text-xs text-slate-500 dark:text-slate-500 font-mono">
+        © 2026 VOLCANO WORLD • O'ZB / РУС / ENG
+      </div>
+    </div>
+  </footer>
+
+  <!-- VOLCANO / PHENOMENON DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all max-h-[90vh] flex flex-col">
+      <div class="relative h-60 sm:h-72 shrink-0 bg-slate-900">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6">
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-600 text-white mb-2"></span>
+          <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-white"></h3>
+          <p id="modal-subtitle" class="text-sm text-slate-300"></p>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div id="modal-metrics" class="grid grid-cols-3 gap-3"></div>
+        <p id="modal-desc" class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700/80">
+          <h4 class="font-bold text-sm text-orange-600 dark:text-orange-400 mb-1" id="modal-fact-label">Qiziqarli fakt:</h4>
+          <p id="modal-fact" class="text-sm text-slate-600 dark:text-slate-300"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. MULTI-LANGUAGE DICTIONARY (O'ZB, РУС, ENG)
+    // ==========================================
+    const i18n = {
+      uz: {
+        nav_subtitle: "Geologiya & Tabiat",
+        nav_volcanoes: "Vulqonlar",
+        nav_anatomy: "Tuzilishi",
+        nav_phenomena: "Tabiat hodisalari",
+        nav_ring: "Olovli halqa",
+        nav_quiz: "Viktorina",
+        theme_day: "Kun",
+        theme_night: "Tun",
+        hero_badge: "Yer sayyorasining olovli kuchi va tabiat mo'jizalari",
+        hero_desc: "Yer qa'ridagi qaynoq magmadan tortib, okean tubidagi zilzilalar, sunamilar, geyzerlar va qutb yog'dusigacha — sayyoramizning eng qudratli tabiat hodisalari haqida to'liq ilmiy ensiklopediya.",
+        hero_btn_explore: "Vulqonlarni o'rganish",
+        hero_btn_phenomena: "Tabiat hodisalari",
+        stat_active: "Faol vulqonlar",
+        stat_temp: "Magma harorati",
+        stat_ring: "Olovli halqa ulushi",
+        stat_ocean: "Okean osti otilishlari",
+        sec_volc_tag: "Dunyoning eng mashhur vulqonlari",
+        sec_volc_title: "Vulqonlar Katalogi",
+        sec_volc_desc: "Sayyoramizning turli qit'alarida joylashgan eng mashhur va xavfli vulqonlarning original suratlari, balandligi va otilish tarixi bilan tanishing.",
+        filter_all: "Barchasi",
+        filter_active: "Faol",
+        filter_dormant: "Uxlayotgan",
+        filter_super: "Supervulqon",
+        btn_details: "Batafsil ma'lumot",
+        label_height: "Balandligi",
+        label_last: "So'nggi otilish",
+        label_type: "Turi",
+        sec_anat_tag: "Interaktiv sxema",
+        sec_anat_title: "Vulqonning Ichki Tuzilishi",
+        sec_anat_desc: "Vulqon qanday ishlaydi? Quyidagi sxemadagi raqamli nuqtalarni bosing va har bir qismning vazifasini bilib oling.",
+        sec_phen_tag: "Yer va atmosfera hodisalari",
+        sec_phen_title: "Qudratli Tabiat Hodisalari",
+        sec_phen_desc: "Vulqonlar bilan chambarchas bog'liq bo'lgan geologik jarayonlar hamda atmosferadagi eng hayratlanarli tabiiy hodisalar.",
+        ring_tag: "Geologik mintaqa",
+        ring_title: "Tinch Okeani \"Olovli Halqasi\"",
+        ring_desc: "Tinch okeani havzasi bo'ylab 40,000 km masofaga cho'zilgan taqa shaklidagi seysmik zona. Dunyodagi barcha faol vulqonlarning 75% dan ortig'i va kuchli zilzilalarning 90% aynan shu hududda sodir bo'ladi.",
+        ring_point1_title: "Tektonik plitalar to'qnashuvi",
+        ring_point1_desc: "Tinch okeani plitasi qo'shni kontinental plitalar ostiga kirib borishi (subduksiya) natijasida magma hosil bo'ladi.",
+        ring_point2_title: "450+ Vulqon zanjiri",
+        ring_point2_desc: "Yaponiya, Indoneziya, Filippin, Kamchatka, Alyaska, Chili va Yangi Zelandiya shu halqa ichida joylashgan.",
+        eruption_types_title: "Vulqon Otilish Turlari",
+        quiz_tag: "Bilimingizni sinang",
+        quiz_title: "Interaktiv Viktorina",
+        quiz_desc: "Vulqonlar va tabiat hodisalari haqida nechog'lik ko'p bilasiz? 5 ta savolga javob bering!",
+        quiz_q_prefix: "Savol",
+        quiz_score: "Natijangiz:",
+        quiz_restart: "Qaytadan boshlash",
+        footer_desc: "Vulqonlar va tabiat hodisalari bo'yicha ta'limiy portal.",
+        modal_fact_label: "Ilmiy fakt:"
+      },
+      ru: {
+        nav_subtitle: "Геология и Природа",
+        nav_volcanoes: "Вулканы",
+        nav_anatomy: "Строение",
+        nav_phenomena: "Явления природы",
+        nav_ring: "Огненное кольцо",
+        nav_quiz: "Викторина",
+        theme_day: "День",
+        theme_night: "Ночь",
+        hero_badge: "Огненная мощь Земли и чудеса природы",
+        hero_desc: "От раскалённой магмы в недрах планеты до подводных землетрясений, цунами, гейзеров и полярного сияния — полная научная энциклопедия самых могущественных явлений природы.",
+        hero_btn_explore: "Изучить вулканы",
+        hero_btn_phenomena: "Явления природы",
+        stat_active: "Активных вулканов",
+        stat_temp: "Температура магмы",
+        stat_ring: "Доля Огненного кольца",
+        stat_ocean: "Подводных извержений",
+        sec_volc_tag: "Знаменитые вулканы мира",
+        sec_volc_title: "Каталог Вулканов",
+        sec_volc_desc: "Познакомьтесь с оригинальными фотографиями, высотой и историей извержений самых известных и опасных вулканов на разных континентах.",
+        filter_all: "Все",
+        filter_active: "Активные",
+        filter_dormant: "Спящие",
+        filter_super: "Супервулканы",
+        btn_details: "Подробнее",
+        label_height: "Высота",
+        label_last: "Последнее извержение",
+        label_type: "Тип",
+        sec_anat_tag: "Интерактивная схема",
+        sec_anat_title: "Внутреннее Строение Вулкана",
+        sec_anat_desc: "Как устроен вулкан? Нажимайте на пронумерованные точки на схеме, чтобы узнать о роли каждой части.",
+        sec_phen_tag: "Земные и атмосферные процессы",
+        sec_phen_title: "Могущественные Явления Природы",
+        sec_phen_desc: "Геологические процессы, тесно связанные с вулканизмом, а также самые впечатляющие природные явления атмосферы.",
+        ring_tag: "Геологический пояс",
+        ring_title: "Тихоокеанское «Огненное Кольцо»",
+        ring_desc: "Подковообразная сейсмическая зона длиной 40 000 км вокруг Тихого океана. Здесь сосредоточено более 75% всех действующих вулканов и происходит 90% мировых землетрясений.",
+        ring_point1_title: "Столкновение тектонических плит",
+        ring_point1_desc: "При погружении Тихоокеанской плиты под континентальные плиты (субдукция) плавятся породы и рождается магма.",
+        ring_point2_title: "Цепь из 450+ вулканов",
+        ring_point2_desc: "Япония, Индонезия, Филиппины, Камчатка, Аляска, Чили и Новая Зеландия находятся внутри этого кольца.",
+        eruption_types_title: "Типы Вулканических Извержений",
+        quiz_tag: "Проверьте свои знания",
+        quiz_title: "Интерактивная Викторина",
+        quiz_desc: "Насколько хорошо вы знаете вулканы и явления природы? Ответьте на 5 вопросов!",
+        quiz_q_prefix: "Вопрос",
+        quiz_score: "Ваш результат:",
+        quiz_restart: "Пройти заново",
+        footer_desc: "Образовательный портал о вулканах и явлениях природы.",
+        modal_fact_label: "Научный факт:"
+      },
+      en: {
+        nav_subtitle: "Geology & Nature",
+        nav_volcanoes: "Volcanoes",
+        nav_anatomy: "Anatomy",
+        nav_phenomena: "Phenomena",
+        nav_ring: "Ring of Fire",
+        nav_quiz: "Quiz",
+        theme_day: "Day",
+        theme_night: "Night",
+        hero_badge: "Earth's Fiery Power & Natural Wonders",
+        hero_desc: "From molten magma deep beneath the crust to ocean-floor earthquakes, tsunamis, geysers, and auroras — explore a complete scientific encyclopedia of Earth's mightiest forces.",
+        hero_btn_explore: "Explore Volcanoes",
+        hero_btn_phenomena: "Natural Phenomena",
+        stat_active: "Active Volcanoes",
+        stat_temp: "Magma Temperature",
+        stat_ring: "Ring of Fire Share",
+        stat_ocean: "Submarine Eruptions",
+        sec_volc_tag: "World's Most Iconic Volcanoes",
+        sec_volc_title: "Volcano Encyclopedia",
+        sec_volc_desc: "Discover authentic photography, elevation metrics, and eruption histories of the most famous and powerful volcanoes across the globe.",
+        filter_all: "All",
+        filter_active: "Active",
+        filter_dormant: "Dormant",
+        filter_super: "Supervolcano",
+        btn_details: "View Details",
+        label_height: "Elevation",
+        label_last: "Last Eruption",
+        label_type: "Type",
+        sec_anat_tag: "Interactive Cross-Section",
+        sec_anat_title: "Internal Anatomy of a Volcano",
+        sec_anat_desc: "How does a volcano work? Click the numbered markers on the diagram below to inspect each geological structure.",
+        sec_phen_tag: "Earth & Atmospheric Forces",
+        sec_phen_title: "Mighty Natural Phenomena",
+        sec_phen_desc: "Geological phenomena closely tied to volcanic activity alongside the most breathtaking atmospheric events on Earth.",
+        ring_tag: "Tectonic Belt",
+        ring_title: "The Pacific \"Ring of Fire\"",
+        ring_desc: "A 40,000 km horseshoe-shaped seismic belt surrounding the Pacific Ocean. Over 75% of Earth's active volcanoes and 90% of earthquakes occur along this zone.",
+        ring_point1_title: "Tectonic Plate Subduction",
+        ring_point1_desc: "As the Pacific Plate slides beneath neighboring continental plates, intense heat and pressure generate rising magma.",
+        ring_point2_title: "Chain of 450+ Volcanoes",
+        ring_point2_desc: "Japan, Indonesia, the Philippines, Kamchatka, Alaska, Chile, and New Zealand all lie along this fiery arc.",
+        eruption_types_title: "Types of Volcanic Eruptions",
+        quiz_tag: "Test Your Knowledge",
+        quiz_title: "Interactive Science Quiz",
+        quiz_desc: "How much do you know about volcanoes and natural phenomena? Answer 5 questions to find out!",
+        quiz_q_prefix: "Question",
+        quiz_score: "Your Score:",
+        quiz_restart: "Restart Quiz",
+        footer_desc: "Educational portal dedicated to volcanoes and natural phenomena.",
+        modal_fact_label: "Scientific Fact:"
+      }
+    };
+
+    // ==========================================
+    // 2. VOLCANOES DATASET (REAL HIGH-RES PHOTOS)
+    // ==========================================
+    const volcanoesData = [
+      {
+        id: "etna",
+        category: "active",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEFvpO_aXdCZpSrQb5UUS-gWxtP-IfMj1XCA2Kx0IwbQ&s=10",
+        height: "3,357 m",
+        lastEruption: "2024",
+        name: { uz: "Etna vulqoni", ru: "Вулкан Этна", en: "Mount Etna" },
+        location: { uz: "Sitsiliya, Italiya", ru: "Сицилия, Италия", en: "Sicily, Italy" },
+        status: { uz: "O'ta faol", ru: "Сверхактивный", en: "Highly Active" },
+        type: { uz: "Stratovulqon", ru: "Стратовулкан", en: "Stratovolcano" },
+        desc: {
+          uz: "Yevropadagi eng baland va eng faol vulqon. U deyarli uzluksiz ravishda tutun va lava chiqarib turadi. Qadimgi yunon afsonalarida olov xudosi Gefestning ustaxonasi aynan Etna ostida joylashgan deb ishonilgan.",
+          ru: "Самый высокий и самый активный вулкан Европы. Он находится в состоянии почти непрерывной активности. В древнегреческой мифологии считалось, что под Этной расположена кузница бога Гефеста.",
+          en: "Europe's highest and most active volcano. It remains in a state of almost constant activity. In ancient Greek mythology, the forge of Hephaestus was believed to lie beneath Etna."
+        },
+        fact: {
+          uz: "Etna 3,500 yildan beri yozma manbalarda qayd etib kelinayotgan eng uzoq kuzatilgan vulqondir.",
+          ru: "Этна имеет самую длинную документированную историю извержений среди всех вулканов мира — более 3500 лет.",
+          en: "Etna has the longest documented record of eruptions of any volcano in the world, spanning over 3,500 years."
+        }
+      },
+      {
+        id: "fuji",
+        category: "dormant",
+        image: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1000&q=80",
+        height: "3,776 m",
+        lastEruption: "1707",
+        name: { uz: "Fudziyama (Fuji)", ru: "Фудзияма (Фудзи)", en: "Mount Fuji" },
+        location: { uz: "Xonsyu oroli, Yaponiya", ru: "Остров Хонсю, Япония", en: "Honshu, Japan" },
+        status: { uz: "Uxlayotgan", ru: "Спящий", en: "Dormant" },
+        type: { uz: "Stratovulqon", ru: "Стратовулкан", en: "Stratovolcano" },
+        desc: {
+          uz: "Yaponiyaning eng baland cho'qqisi va muqaddas ramzi. Uning deyarli mukammal simmetrik konusi uni dunyodagi eng mashhur vulqonlardan biriga aylantirgan. So'nggi bor 1707-yilda (Xoei otilishi) kuchli otilgan.",
+          ru: "Высочайшая вершина и священный символ Японии. Почти идеально симметричный конус сделал Фудзи одним из самых узнаваемых вулканов мира. Последнее крупное извержение произошло в 1707 году.",
+          en: "Japan's tallest peak and sacred cultural icon. Its near-perfect symmetrical cone makes it one of the most recognizable volcanoes on Earth. It last erupted in 1707."
+        },
+        fact: {
+          uz: "Fudziyama aslida bir-birining ustida joylashgan uchta alohida vulqondan (Komitake, Ko-Fudzi va Shin-Fudzi) tashkil topgan.",
+          ru: "Фудзияма на самом деле состоит из трёх отдельных вулканов, расположенных друг над другом.",
+          en: "Mount Fuji is actually composed of three separate volcanoes stacked one on top of another."
+        }
+      },
+      {
+        id: "kilauea",
+        category: "active",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYYT2z5R9eCZkcyAuSKWL8Q5pu8S7lMSHQbM8EpWVMg&s=10",
+        height: "1,247 m",
+        lastEruption: "2024",
+        name: { uz: "Kilauea vulqoni", ru: "Вулкан Килауэа", en: "Kīlauea Volcano" },
+        location: { uz: "Gavayi orollari, AQSH", ru: "Гавайи, США", en: "Hawaii, USA" },
+        status: { uz: "Faol", ru: "Активный", en: "Active" },
+        type: { uz: "Qalqonsimon vulqon", ru: "Щитовой вулкан", en: "Shield Volcano" },
+        desc: {
+          uz: "Dunyodagi eng faol qalqonsimon vulqonlardan biri. Uning lavasi juda suyuq (bazaltli) bo'lgani uchun portlashlarsiz, daryo kabi oqib okeanga quyiladi va Gavayi orolining maydonini kengaytiradi.",
+          ru: "Один из самых активных щитовых вулканов планеты. Благодаря жидкой базальтовой лаве извержения проходят спокойно, создавая огненные реки, впадающие прямо в Тихий океан.",
+          en: "One of the most active shield volcanoes on Earth. Its fluid basaltic lava flows like rivers into the Pacific Ocean, continuously creating new land on Hawaii's Big Island."
+        },
+        fact: {
+          uz: "1983-yildan 2018-yilgacha 35 yil davomida uzluksiz lava oqizib turgan.",
+          ru: "С 1983 по 2018 год Килауэа непрерывно извергал лаву на протяжении 35 лет.",
+          en: "Kīlauea erupted nearly continuously for 35 years straight, from 1983 to 2018."
+        }
+      },
+      {
+        id: "vesuvius",
+        category: "active",
+        image: "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1000&q=80",
+        height: "1,281 m",
+        lastEruption: "1944",
+        name: { uz: "Vezuviy vulqoni", ru: "Вулкан Везувий", en: "Mount Vesuvius" },
+        location: { uz: "Neapol ko'rfazi, Italiya", ru: "Неаполитанский залив, Италия", en: "Naples, Italy" },
+        status: { uz: "Faol (xavfli)", ru: "Активный (опасный)", en: "Active (Hazardous)" },
+        type: { uz: "Stratovulqon", ru: "Стратовулкан", en: "Stratovolcano" },
+        desc: {
+          uz: "Milodiy 79-yilda qadimgi Rimning Pompey va Gerkulanum shaharlarini bir necha metrli kul va pemza qatlami ostida ko'mib tashlagan mashhur vulqon. Hozirda uning atrofida 3 milliondan ortiq aholi yashaydi.",
+          ru: "Знаменитый вулкан, уничтоживший древнеримские города Помпеи и Геркуланум в 79 году н. э. Сегодня в непосредственной близости от него проживает более 3 миллионов человек.",
+          en: "Famous for the catastrophic 79 AD eruption that buried the Roman cities of Pompeii and Herculaneum under volcanic ash. Over 3 million people live near its slopes today."
+        },
+        fact: {
+          uz: "79-yilgi otilish Xirosimaga tashlangan atom bombasidan 100,000 barobar ko'proq issiqlik energiyasi ajratgan.",
+          ru: "Извержение 79 года выделило в 100 000 раз больше тепловой энергии, чем атомная бомба в Хиросиме.",
+          en: "The 79 AD eruption released 100,000 times the thermal energy of the Hiroshima atomic bomb."
+        }
+      },
+      {
+        id: "krakatoa",
+        category: "active",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt8CrhwIVGQ6TrL5vL2wBGiPTQmNrm5wnAd0hXgo9L8Q&s=10",
+        height: "813 m",
+        lastEruption: "2023",
+        name: { uz: "Krakatau (Anak Krakatau)", ru: "Кракатау (Анак-Кракатау)", en: "Krakatoa" },
+        location: { uz: "Zond bo'g'ozi, Indoneziya", ru: "Зондский пролив, Индонезия", en: "Sunda Strait, Indonesia" },
+        status: { uz: "Faol", ru: "Активный", en: "Active" },
+        type: { uz: "Kaldera / Stratovulqon", ru: "Кальдера / Стратовулкан", en: "Caldera / Stratovolcano" },
+        desc: {
+          uz: "1883-yildagi halokatli portlashi insoniyat tarixidagi eng baland tovushni hosil qilgan (4,800 km uzoqlikda eshitilgan) va 30 metrli sunamilarni keltirib chiqargan vulqon.",
+          ru: "Катастрофический взрыв Кракатау в 1883 году породил самый громкий звук в истории человечества (его слышали за 4800 км) и вызвал цунами высотой до 30 метров.",
+          en: "Its cataclysmic 1883 explosion produced the loudest sound ever recorded in human history (heard 4,800 km away) and triggered massive 30-meter tsunamis."
+        },
+        fact: {
+          uz: "1927-yilda vayron bo'lgan vulqon o'rnida okean tubidan yangi vulqon — 'Anak Krakatau' (Krakatau farzandi) o'sib chiqdi.",
+          ru: "В 1927 году на месте разрушенного острова из океана поднялся новый вулкан — «Анак-Кракатау» (Дитя Кракатау).",
+          en: "In 1927, a new volcanic island named 'Anak Krakatau' (Child of Krakatoa) emerged from the collapsed caldera."
+        }
+      },
+      {
+        id: "eyjafjallajokull",
+        category: "dormant",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQMuwR3Aa4l394r_9E1naDNnfvvPYYs9ZxdkWSRhfgbg&s=10",
+        height: "1,651 m",
+        lastEruption: "2010",
+        name: { uz: "Eyyafyadlayokudl", ru: "Эйяфьядлайёкюдль", en: "Eyjafjallajökull" },
+        location: { uz: "Islandiya", ru: "Исландия", en: "Iceland" },
+        status: { uz: "Uxlayotgan", ru: "Спящий", en: "Dormant" },
+        type: { uz: "Muzlik osti vulqoni", ru: "Подлёдный вулкан", en: "Subglacial Volcano" },
+        desc: {
+          uz: "Qalin muzlik qopqog'i ostida joylashgan Islandiya vulqoni. 2010-yildagi otilishida qaynoq magma muzni eritib, atmosferaga ulkan kul bulutini chiqargan va Yevropa aviatsiyasini 6 kunga to'xtatib qo'ygan.",
+          ru: "Исландский вулкан, скрытый под ледниковой шапкой. Извержение 2010 года выбросило гигантское облако пепла, парализовавшее авиасообщение над всей Европой на 6 дней.",
+          en: "An ice-capped volcano in Iceland whose 2010 eruption ejected a massive ash plume that shut down European airspace for six days, affecting 10 million travelers."
+        },
+        fact: {
+          uz: "Muz va lavaning to'qnashuvi o'ta mayda shishasimon kul zarralarini hosil qiladi, ular samolyot dvigatellarini ishdan chiqaradi.",
+          ru: "Взаимодействие лавы и льда создаёт мельчайший абразивный пепел, опасный для реактивных двигателей.",
+          en: "Magma meeting glacial ice creates microscopic glass-like ash particles hazardous to jet engines."
+        }
+      },
+      {
+        id: "yellowstone",
+        category: "super",
+        image: "https://images.unsplash.com/photo-1533419784160-1f7f79022119?auto=format&fit=crop&w=1000&q=80",
+        height: "2,805 m",
+        lastEruption: "640,000 yil avval",
+        name: { uz: "Yelloustoun Kalderasi", ru: "Йеллоустонская кальдера", en: "Yellowstone Caldera" },
+        location: { uz: "Vayoming, AQSH", ru: "Вайоминг, США", en: "Wyoming, USA" },
+        status: { uz: "Supervulqon", ru: "Супервулкан", en: "Supervolcano" },
+        type: { uz: "Supervulqon kalderasi", ru: "Супервулканическая кальдера", en: "Supervolcano Caldera" },
+        desc: {
+          uz: "Dunyodagi eng mashhur supervulqon (o'lchami 55 × 72 km). Uning ostidagi ulkan magma rezervuari Yelloustoun milliy bog'idagi 10,000 dan ortiq geyzer va issiq buloqlarni qizdirib turadi.",
+          ru: "Знаменитый супервулкан размером 55 × 72 км. Гигантский магматический резервуар под ним питает более 10 000 гейзеров и горячих источников Йеллоустонского парка.",
+          en: "A massive 55 × 72 km supervolcanic caldera. Its immense underground magma chamber powers over 10,000 geysers and hydrothermal features in Yellowstone National Park."
+        },
+        fact: {
+          uz: "Dunyodagi barcha geyzerlarning yarmidan ko'pi aynan Yelloustoun kalderasi hududida joylashgan.",
+          ru: "Более половины всех гейзеров планеты сосредоточено именно в Йеллоустонской кальдере.",
+          en: "More than half of the world's geysers are located inside the Yellowstone Caldera."
+        }
+      },
+      {
+        id: "maunaloa",
+        category: "active",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMkWg-5QF3CUWE2sD5zRUu9zJ9Hg5pAGo3I7HfoFY_FA&s=10",
+        height: "4,169 m (dengiz tubidan 9,170 m)",
+        lastEruption: "2022",
+        name: { uz: "Mauna-Loa", ru: "Мауна-Лоа", en: "Mauna Loa" },
+        location: { uz: "Gavayi, AQSH", ru: "Гавайи, США", en: "Hawaii, USA" },
+        status: { uz: "Faol", ru: "Активный", en: "Active" },
+        type: { uz: "Ulkan qalqonsimon", ru: "Мега-щитовой вулкан", en: "Mega Shield Volcano" },
+        desc: {
+          uz: "Hajmi bo'yicha Yer yuzidagi eng katta vulqon. Okean tubidagi asosidan cho'qqisigacha o'lchanganda uning balandligi 9,170 metrga yetadi — bu Everest cho'qqisidan ham balandroqdir!",
+          ru: "Крупнейший по объёму вулкан на Земле. Если измерять высоту от основания на дне океана до вершины, она составляет 9 170 метров — это выше горы Эверест!",
+          en: "The largest volcano on Earth by volume. Measured from its base on the ocean floor to its summit, it rises 9,170 meters — taller than Mount Everest!"
+        },
+        fact: {
+          uz: "Mauna-Loa Gavayi orolining yarmidan ko'proq (51%) qismini egallaydi.",
+          ru: "Мауна-Лоа занимает более половины (51%) всей площади острова Гавайи.",
+          en: "Mauna Loa alone makes up over half (51%) of the entire landmass of the Island of Hawaii."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 3. ANATOMY DATA (6 INTERACTIVE PARTS)
+    // ==========================================
+    const anatomyData = [
+      {
+        num: 1,
+        title: { uz: "Magma o'chog'i", ru: "Магматический очаг", en: "Magma Chamber" },
+        desc: {
+          uz: "Yer po'stlog'ining chuqur qismida (1–10 km) erigan tog' jinslari to'planadigan ulkan yer osti havzasi. Bosim ortganda magma yoriqlar bo'ylab yuqoriga ko'tariladi.",
+          ru: "Подземный резервуар на глубине 1–10 км, где скапливается расплавленная горная порода (магма). При росте давления магма устремляется вверх.",
+          en: "A large underground pool of molten rock beneath the Earth's crust (1–10 km deep). Intense pressure forces magma upward through cracks."
+        },
+        fact: {
+          uz: "Harorati: 700°C dan 1,300°C gacha yetadi.",
+          ru: "Температура: достигает от 700°C до 1 300°C.",
+          en: "Temperature: ranges from 700°C to 1,300°C."
+        }
+      },
+      {
+        num: 2,
+        title: { uz: "Asosiy kanal (Bo'g'iz)", ru: "Главный жерловой канал", en: "Main Vent (Conduit)" },
+        desc: {
+          uz: "Magma o'chog'ini vulqon cho'qqisidagi krater bilan bog'laydigan markaziy quvur. Erigan jinslar va gazlar aynan shu yo'l orqali yer yuzasiga chiqadi.",
+          ru: "Центральный канал, соединяющий магматический очаг с кратером на вершине. По нему раскалённая магма и газы поднимаются к поверхности.",
+          en: "The central pipe connecting the magma chamber to the summit crater, serving as the main pathway for rising magma and volcanic gases."
+        },
+        fact: {
+          uz: "Magma ko'tarilayotganda gaz pufakchalari kengayib, kuchli portlash bosimini hosil qiladi.",
+          ru: "При подъёме магмы пузырьки газа расширяются, создавая колоссальное давление.",
+          en: "Expanding gas bubbles inside the rising conduit drive explosive eruptions."
+        }
+      },
+      {
+        num: 3,
+        title: { uz: "Krater", ru: "Кратер", en: "Crater" },
+        desc: {
+          uz: "Vulqon cho'qqisida joylashgan voronkasimon chuqurlik. Otilish paytida lava, kul va vulqon bombalari aynan krater og'zidan otilib chiqadi.",
+          ru: "Чашеобразное углубление на вершине вулкана, из которого во время извержения выбрасываются лава, пепел и вулканические бомбы.",
+          en: "The bowl-shaped depression at the top of the volcano from which lava, ash, and volcanic bombs are ejected during an eruption."
+        },
+        fact: {
+          uz: "O'ta kuchli otilishdan keyin krater o'pirilib tushsa, ulkan 'Kaldera' hosil bo'ladi.",
+          ru: "После катастрофического обрушения вершины образуется гигантская котловина — кальдера.",
+          en: "When a summit collapses after a massive eruption, it forms a giant basin called a caldera."
+        }
+      },
+      {
+        num: 4,
+        title: { uz: "Lava oqimi", ru: "Лавовый поток", en: "Lava Flow" },
+        desc: {
+          uz: "Yer yuzasiga chiqqan magma 'lava' deb ataladi. U vulqon yonbag'irlari bo'ylab oqib, sovigach qattiq bazalt yoki andezit tog' jinslariga aylanadi.",
+          ru: "Излившаяся на поверхность Земли магма называется лавой. Стекая по склонам, она постепенно остывает и затвердевает в базальт.",
+          en: "Once magma reaches the surface, it is called lava. Flowing down the slopes, it cools and solidifies into dense volcanic rock like basalt."
+        },
+        fact: {
+          uz: "Suyuq bazalt lavasi soatiga 60 km tezlikkacha oqishi mumkin.",
+          ru: "Жидкая базальтовая лава способна двигаться со скоростью до 60 км/ч.",
+          en: "Fluid basaltic lava can travel down steep slopes at speeds up to 60 km/h."
+        }
+      },
+      {
+        num: 5,
+        title: { uz: "Kul va gaz buluti", ru: "Пепловое и газовое облако", en: "Ash & Gas Plume" },
+        desc: {
+          uz: "Portlash natijasida stratosferagacha (20–40 km balandlikka) ko'tariladigan mayda tog' jinslari zarralari, suv bug'i va oltingugurt gazlari aralashmasi.",
+          ru: "Смесь мельчайших частиц горных пород, водяного пара и сернистых газов, поднимающаяся на высоту до 20–40 км.",
+          en: "A towering column of pulverized rock, volcanic glass, steam, and sulfur gases that can reach 20–40 km into the stratosphere."
+        },
+        fact: {
+          uz: "Yirik kul bulutlari quyosh nurlarini to'sib, global iqlimni bir necha yilga sovitishi mumkin.",
+          ru: "Крупные пепловые выбросы способны отражать солнечный свет и временно охлаждать климат Земли.",
+          en: "Massive ash plumes reflect sunlight and can temporarily cool global temperatures for years."
+        }
+      },
+      {
+        num: 6,
+        title: { uz: "Yon kanal (Parazit konus)", ru: "Боковой канал (Паразитический конус)", en: "Secondary Vent / Cone" },
+        desc: {
+          uz: "Asosiy kanal tiqilib qolganda yoki bosim yon devorlarni yorib o'tganda vulqon yonbag'rida hosil bo'ladigan qo'shimcha otilish kanali.",
+          ru: "Дополнительный канал на склоне вулкана, образующийся при закупорке главного жерла или прорыве магмы сквозь трещины.",
+          en: "A branch conduit on the flank of a volcano formed when magma fractures the side walls, creating a smaller parasitic cone."
+        },
+        fact: {
+          uz: "Etna vulqonining yonbag'irlarida 200 dan ortiq yon konuslar mavjud.",
+          ru: "На склонах вулкана Этна насчитывается более 200 побочных конусов.",
+          en: "Mount Etna has more than 200 secondary cones scattered across its flanks."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 4. NATURAL PHENOMENA DATA (REAL PHOTOS)
+    // ==========================================
+    const phenomenaData = [
+      {
+        id: "earthquake",
+        image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Tektonika", ru: "Тектоника", en: "Tectonics" },
+        title: { uz: "Zilzilalar", ru: "Землетрясения", en: "Earthquakes" },
+        summary: {
+          uz: "Yer po'stlog'idagi tektonik plitalarning to'satdan siljishi va to'qnashuvi natijasida yuzaga keladigan yer osti silkinishlari.",
+          ru: "Подземные толчки и колебания земной поверхности, вызванные внезапным смещением тектонических плит.",
+          en: "Sudden shaking of the Earth's surface caused by the shifting and collision of tectonic plates along fault lines."
+        },
+        fact: {
+          uz: "Har yili Yer yuzida 500,000 dan ortiq zilzila qayd etiladi, ulardan ~100,000 tasini odamlar sezadi.",
+          ru: "Ежегодно на Земле фиксируется более 500 000 землетрясений, около 100 000 из них ощущаются людьми.",
+          en: "Over 500,000 earthquakes occur globally each year, with about 100,000 felt by humans."
+        }
+      },
+      {
+        id: "tsunami",
+        image: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Okean kuchi", ru: "Стихия океана", en: "Ocean Force" },
+        title: { uz: "Sunamilar", ru: "Цунами", en: "Tsunamis" },
+        summary: {
+          uz: "Okean tubidagi kuchli zilzila yoki suv osti vulqoni otilishi oqibatida hosil bo'ladigan ulkan to'lqinlar zanjiri.",
+          ru: "Гигантские океанские волны, возникающие при подводных землетрясениях или извержениях подводных вулканов.",
+          en: "Series of massive ocean waves triggered by underwater earthquakes, landslides, or submarine volcanic eruptions."
+        },
+        fact: {
+          uz: "Ochiq okeanda sunami to'lqini reaktiv samolyot tezligida — soatiga 800 km/soatgacha harakatlanadi.",
+          ru: "В открытом океане волна цунами движется со скоростью реактивного самолёта — до 800 км/ч.",
+          en: "In deep ocean waters, tsunami waves travel as fast as a jet airliner — up to 800 km/h."
+        }
+      },
+      {
+        id: "geyser",
+        image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Gidrotermal", ru: "Гидротермальное", en: "Hydrothermal" },
+        title: { uz: "Geyzerlar", ru: "Гейзеры", en: "Geysers" },
+        summary: {
+          uz: "Vulqon magmasi bilan qizigan yer osti suvlarining vaqti-vaqti bilan qaynoq suv va bug' favvorasi shaklida otilib chiqishi.",
+          ru: "Периодические фонтаны кипящей воды и пара, нагреваемые подземным жаром вулканической магмы.",
+          en: "Hot springs under pressure that periodically erupt, shooting tall jets of boiling water and steam into the air."
+        },
+        fact: {
+          uz: "Dunyodagi eng baland faol geyzer — Yelloustoundagi 'Steamboat' suvi 90 metrdan balandroqqa otiladi.",
+          ru: "Самый высокий действующий гейзер мира «Стимбот» в Йеллоустоуне выбрасывает воду на высоту более 90 метров.",
+          en: "Steamboat Geyser in Yellowstone is the world's tallest active geyser, shooting water over 90 meters high."
+        }
+      },
+      {
+        id: "aurora",
+        image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Kosmik ob-havo", ru: "Космическая погода", en: "Space Weather" },
+        title: { uz: "Qutb yog'dusi (Aurora)", ru: "Полярное сияние", en: "Aurora Borealis" },
+        summary: {
+          uz: "Quyosh shamoli zarralarining Yer magnit maydoni va yuqori atmosfera gazlari (kislorod, azot) bilan to'qnashuvidan yuzaga keladigan rang-barang nur.",
+          ru: "Свечение верхних слоёв атмосферы при столкновении заряженных частиц солнечного ветра с магнитным полем Земли.",
+          en: "Dazzling curtains of light in polar skies created when charged particles from the Sun collide with gases in Earth's upper atmosphere."
+        },
+        fact: {
+          uz: "Yashil rang 100–240 km balandlikdagi kislorod molekulalari tufayli hosil bo'ladi.",
+          ru: "Зелёное свечение возникает благодаря атомам кислорода на высоте 100–240 км.",
+          en: "The iconic green glow is produced by oxygen molecules at altitudes between 100 and 240 km."
+        }
+      },
+      {
+        id: "tornado",
+        image: "https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Atmosfera quyuni", ru: "Атмосферный вихрь", en: "Atmospheric Vortex" },
+        title: { uz: "Tornado (Quyundovul)", ru: "Торнадо (Смерч)", en: "Tornadoes" },
+        summary: {
+          uz: "Momaqaldiroq bulutidan yer yuzasigacha cho'zilgan, o'ta katta tezlikda aylanuvchi halokatli havo ustuni.",
+          ru: "Стремительно вращающийся воздушный вихрь, протянувшийся от грозового облака до поверхности земли.",
+          en: "A violently rotating column of air extending from a supercell thunderstorm to the ground with extreme wind speeds."
+        },
+        fact: {
+          uz: "Eng kuchli EF5 toifali tornadolarda shamol tezligi soatiga 480 km dan oshishi mumkin.",
+          ru: "Скорость ветра внутри мощнейших торнадо категории EF5 может превышать 480 км/ч.",
+          en: "Wind speeds inside the most extreme EF5 tornadoes can exceed 480 km/h (300 mph)."
+        }
+      },
+      {
+        id: "volcanic-lightning",
+        image: "https://images.unsplash.com/photo-1461511669078-d46bf351cd6e?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Nodir hodisa", ru: "Редкое явление", en: "Rare Phenomenon" },
+        title: { uz: "Vulqon chaqmog'i", ru: "Вулканическая молния", en: "Volcanic Lightning" },
+        summary: {
+          uz: "Vulqon otilishi paytida kul, tosh va muz zarralarining o'zaro ishqalanishi natijasida bulut ichida hosil bo'ladigan kuchli elektr razryadi.",
+          ru: "Мощные электрические разряды внутри пеплового облака, возникающие из-за трения частиц пепла, камней и льда.",
+          en: "Dramatic electrical discharges inside a volcanic ash plume caused by static friction among colliding ash, rock, and ice particles."
+        },
+        fact: {
+          uz: "Bu hodisa 'iflos momaqaldiroq' (dirty thunderstorm) deb ham ataladi.",
+          ru: "В науке это явление также называют «грязной грозой» (dirty thunderstorm).",
+          en: "Scientists often refer to this spectacular phenomenon as a 'dirty thunderstorm'."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 5. ERUPTION TYPES & QUIZ DATA
+    // ==========================================
+    const eruptionTypes = [
+      {
+        name: { uz: "Gavayi turi (Tinch oqim)", ru: "Гавайский тип (Спокойный)", en: "Hawaiian Eruption (Effusive)" },
+        desc: {
+          uz: "Suyuq bazalt lavasi portlashsiz, favvora va daryo shaklida oqib chiqadi (masalan, Kilauea).",
+          ru: "Жидкая базальтовая лава спокойно изливается фонтанами и реками без сильных взрывов.",
+          en: "Fluid basaltic lava pours out gently in fountains and rivers with minimal explosions."
+        }
+      },
+      {
+        name: { uz: "Stromboli turi (O'rtacha)", ru: "Стромболианский тип", en: "Strombolian Eruption" },
+        desc: {
+          uz: "Har bir necha daqiqada cho'g'langan shlak va lava bo'laklari qisqa portlashlar bilan otiladi.",
+          ru: "Регулярные короткие выбросы раскалённых шлаков и лавовых бомб каждые несколько минут.",
+          en: "Distinct, rhythmic bursts of glowing lava clots and cinders ejected every few minutes."
+        }
+      },
+      {
+        name: { uz: "Pliniy turi (O'ta halokatli)", ru: "Плинианский тип (Катастрофический)", en: "Plinian Eruption (Cataclysmic)" },
+        desc: {
+          uz: "Eng kuchli portlash turi: kul va gaz ustuni 30–40 km balandlikka ko'tariladi (Vezuviy 79-yil).",
+          ru: "Самый мощный взрывной тип: столб пепла и газов поднимается на 30–40 км в стратосферу.",
+          en: "The most explosive type: towering ash and gas columns shoot 30–40 km into the stratosphere."
+        }
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: {
+          uz: "Yer yuzasiga oqib chiqqan erigan magma nima deb ataladi?",
+          ru: "Как называется расплавленная магма, излившаяся на поверхность Земли?",
+          en: "What is molten magma called once it reaches the Earth's surface?"
+        },
+        options: {
+          uz: ["Lava", "Bazalt", "Pemza", "Kvarts"],
+          ru: ["Лава", "Базальт", "Пемза", "Кварц"],
+          en: ["Lava", "Basalt", "Pumice", "Quartz"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          uz: "Dunyodagi faol vulqonlarning 75% dan ortig'i qaysi hududda joylashgan?",
+          ru: "В каком регионе сосредоточено более 75% действующих вулканов мира?",
+          en: "Where are more than 75% of the world's active volcanoes located?"
+        },
+        options: {
+          uz: ["Atlantika tizmasi", "Tinch okeani Olovli halqasi", "O'rta yer dengizi", "Sahroi Kabir"],
+          ru: ["Срединно-Атлантический хребет", "Тихоокеанское Огненное кольцо", "Средиземноморье", "Пустыня Сахара"],
+          en: ["Mid-Atlantic Ridge", "Pacific Ring of Fire", "Mediterranean Belt", "Sahara Basin"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Okean tubidan cho'qqisigacha o'lchanganda Yer yuzidagi eng baland vulqon qaysi?",
+          ru: "Какой вулкан является самым высоким на Земле, если измерять от дна океана?",
+          en: "Which volcano is the tallest on Earth when measured from its base on the ocean floor?"
+        },
+        options: {
+          uz: ["Vezuviy", "Fudziyama", "Mauna-Loa", "Etna"],
+          ru: ["Везувий", "Фудзияма", "Мауна-Лоа", "Этна"],
+          en: ["Mount Vesuvius", "Mount Fuji", "Mauna Loa", "Mount Etna"]
+        },
+        answer: 2
+      },
+      {
+        q: {
+          uz: "Vulqon kul buluti ichida zarralar ishqalanishidan yuzaga keladigan hodisa nima?",
+          ru: "Какое явление возникает внутри пеплового облака из-за трения частиц?",
+          en: "What phenomenon occurs inside a volcanic ash plume due to friction between ash particles?"
+        },
+        options: {
+          uz: ["Qutb yog'dusi", "Vulqon chaqmog'i", "Geyzer", "Tornado"],
+          ru: ["Полярное сияние", "Вулканическая молния", "Гейзер", "Торнадо"],
+          en: ["Aurora Borealis", "Volcanic Lightning", "Geyser", "Tornado"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Milodiy 79-yilda Pompey shahrini kul ostida qoldirgan mashhur vulqon qaysi?",
+          ru: "Какой вулкан погреб под слоем пепла город Помпеи в 79 году н. э.?",
+          en: "Which famous volcano buried the ancient city of Pompeii in 79 AD?"
+        },
+        options: {
+          uz: ["Krakatau", "Yelloustoun", "Vezuviy", "Kilauea"],
+          ru: ["Кракатау", "Йеллоустон", "Везувий", "Килауэа"],
+          en: ["Krakatoa", "Yellowstone", "Mount Vesuvius", "Kīlauea"]
+        },
+        answer: 2
+      }
+    ];
+
+    // ==========================================
+    // 6. STATE MANAGEMENT & RENDERING
+    // ==========================================
+    let currentLang = 'uz';
+    let currentFilter = 'all';
+    let selectedAnatomyIdx = 0;
+    let quizStep = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Theme (Day / Night) Initialization
+    function initTheme() {
+      const savedTheme = localStorage.getItem('vw-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark'); // Default to dramatic dark obsidian mode
+      }
+      updateThemeLabel();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('vw-theme', isDark ? 'dark' : 'light');
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const labelEl = document.getElementById('theme-label');
+      if (labelEl) {
+        labelEl.textContent = isDark ? i18n[currentLang].theme_night : i18n[currentLang].theme_day;
+      }
+    }
+
+    // Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('vw-lang', lang);
+      document.documentElement.lang = lang;
+
+      // Update active button style
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-orange-600 text-white shadow-sm';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-orange-500';
+        }
+      });
+
+      // Translate static [data-i18n] elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      updateThemeLabel();
+      renderVolcanoes();
+      renderAnatomyControls();
+      selectAnatomy(selectedAnatomyIdx);
+      renderPhenomena();
+      renderEruptionTypes();
+      renderQuiz();
+    }
+
+    // Render Volcano Cards
+    function filterVolcanoes(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-md';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+        }
+      });
+      renderVolcanoes();
+    }
+
+    function renderVolcanoes() {
+      const grid = document.getElementById('volcano-grid');
+      const filtered = currentFilter === 'all'
+        ? volcanoesData
+        : volcanoesData.filter(v => v.category === currentFilter);
+
+      grid.innerHTML = filtered.map(v => `
+        <article class="group bg-white dark:bg-obsidian-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-lg hover:shadow-2xl hover:border-orange-500/50 transition-all duration-300 flex flex-col">
+          <div class="relative h-52 overflow-hidden bg-slate-900">
+            <img 
+              src="${v.image}" 
+              alt="${v.name[currentLang]}" 
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/1e293b/f97316?text=VOLCANO'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-orange-600/90 text-white backdrop-blur-md">
+              ${v.status[currentLang]}
+            </span>
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <h3 class="font-extrabold text-lg leading-snug">${v.name[currentLang]}</h3>
+              <p class="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
+                <span>📍</span> ${v.location[currentLang]}
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-2 gap-2 text-xs mb-4 p-2.5 rounded-2xl bg-slate-100 dark:bg-obsidian-900">
+                <div>
+                  <span class="text-slate-500 block">${i18n[currentLang].label_height}</span>
+                  <span class="font-bold font-mono text-slate-800 dark:text-slate-200">${v.height}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">${i18n[currentLang].label_last}</span>
+                  <span class="font-bold font-mono text-orange-600 dark:text-orange-400">${v.lastEruption}</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 mb-5">
+                ${v.desc[currentLang]}
+              </p>
+            </div>
+
+            <button onclick="openVolcanoModal('${v.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-700/70 hover:bg-orange-600 dark:hover:bg-orange-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2">
+              <span>${i18n[currentLang].btn_details}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Anatomy Controls & Selection
+    function renderAnatomyControls() {
+      const container = document.getElementById('anatomy-buttons');
+      container.innerHTML = anatomyData.map((item, idx) => `
+        <button onclick="selectAnatomy(${idx})" id="anat-btn-${idx}" class="p-3 rounded-2xl text-left text-xs sm:text-sm font-bold border transition-all flex items-center gap-2.5 ${
+          idx === selectedAnatomyIdx
+            ? 'bg-orange-600 text-white border-orange-500 shadow-lg shadow-orange-600/20'
+            : 'bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-orange-500'
+        }">
+          <span class="w-6 h-6 rounded-lg ${idx === selectedAnatomyIdx ? 'bg-white text-orange-600' : 'bg-orange-500/15 text-orange-600 dark:text-orange-400'} flex items-center justify-center font-mono text-xs shrink-0">${item.num}</span>
+          <span class="truncate">${item.title[currentLang]}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectAnatomy(idx) {
+      selectedAnatomyIdx = idx;
+      const item = anatomyData[idx];
+      document.getElementById('anat-badge').textContent = item.num;
+      document.getElementById('anat-title').textContent = item.title[currentLang];
+      document.getElementById('anat-desc').textContent = item.desc[currentLang];
+      document.getElementById('anat-fact').textContent = '💡 ' + item.fact[currentLang];
+
+      // Update SVG active hotspot
+      document.querySelectorAll('.svg-hotspot').forEach((el, i) => {
+        if (i === idx) {
+          el.classList.add('active-hotspot');
+        } else {
+          el.classList.remove('active-hotspot');
+        }
+      });
+
+      renderAnatomyControls();
+    }
+
+    // Render Natural Phenomena
+    function renderPhenomena() {
+      const grid = document.getElementById('phenomena-grid');
+      grid.innerHTML = phenomenaData.map(p => `
+        <div class="group bg-white dark:bg-obsidian-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-slate-900">
+            <img 
+              src="${p.image}" 
+              alt="${p.title[currentLang]}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/0f172a/38bdf8?text=NATURE'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-sky-600/90 text-white backdrop-blur-md">
+              ${p.tag[currentLang]}
+            </span>
+            <h3 class="absolute bottom-3 left-5 right-5 text-xl font-extrabold text-white">
+              ${p.title[currentLang]}
+            </h3>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${p.summary[currentLang]}
+            </p>
+            <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/40 text-xs text-sky-900 dark:text-sky-200 leading-relaxed">
+              <strong>⚡ ${i18n[currentLang].modal_fact_label}</strong> ${p.fact[currentLang]}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Eruption Types
+    function renderEruptionTypes() {
+      const list = document.getElementById('eruption-types-list');
+      list.innerHTML = eruptionTypes.map((t, i) => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-bold flex items-center justify-center">${i + 1}</span>
+            <h4 class="font-bold text-white text-sm sm:text-base">${t.name[currentLang]}</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 pl-8">${t.desc[currentLang]}</p>
+        </div>
+      `).join('');
+    }
+
+    // Modal Functions
+    function openVolcanoModal(id) {
+      const v = volcanoesData.find(item => item.id === id);
+      if (!v) return;
+
+      document.getElementById('modal-img').src = v.image;
+      document.getElementById('modal-badge').textContent = v.status[currentLang];
+      document.getElementById('modal-title').textContent = v.name[currentLang];
+      document.getElementById('modal-subtitle').textContent = '📍 ' + v.location[currentLang];
+      document.getElementById('modal-desc').textContent = v.desc[currentLang];
+      document.getElementById('modal-fact-label').textContent = i18n[currentLang].modal_fact_label;
+      document.getElementById('modal-fact').textContent = v.fact[currentLang];
+
+      document.getElementById('modal-metrics').innerHTML = `
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-obsidian-900 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_height}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${v.height}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-obsidian-900 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_last}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm text-orange-600 dark:text-orange-400 mt-0.5">${v.lastEruption}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-obsidian-900 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_type}</div>
+          <div class="font-bold text-xs sm:text-sm mt-0.5">${v.type[currentLang]}</div>
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detail-modal') {
+        closeModal();
+      }
+    }
+
+    // ==========================================
+    // 7. INTERACTIVE QUIZ LOGIC
+    // ==========================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (quizStep >= quizQuestions.length) {
+        container.innerHTML = `
+          <div class="text-center py-6">
+            <div class="w-20 h-20 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center text-4xl mx-auto mb-4">🌋</div>
+            <h3 class="text-2xl sm:text-3xl font-black mb-2">${i18n[currentLang].quiz_score} ${quizScore} / ${quizQuestions.length}</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">${
+              quizScore === quizQuestions.length
+                ? (currentLang === 'uz' ? "Ajoyib! Siz haqiqiy vulkanolog ekansiz!" : currentLang === 'ru' ? "Великолепно! Вы настоящий вулканолог!" : "Brilliant! You are a true volcanologist!")
+                : (currentLang === 'uz' ? "Yaxshi natija! Bilimingizni yanada mustahkamlashingiz mumkin." : currentLang === 'ru' ? "Хороший результат! Попробуйте ещё раз для идеала." : "Great effort! Try again to get a perfect score.")
+            }</p>
+            <button onclick="restartQuiz()" class="px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-bold transition-all">
+              ${i18n[currentLang].quiz_restart}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const currentQ = quizQuestions[quizStep];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
+          <span>${i18n[currentLang].quiz_q_prefix} ${quizStep + 1} / ${quizQuestions.length}</span>
+          <span>${i18n[currentLang].quiz_score} ${quizScore}</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-6">
+          <div class="h-full bg-orange-600 transition-all duration-300" style="width: ${((quizStep + 1) / quizQuestions.length) * 100}%"></div>
+        </div>
+        <h3 class="text-lg sm:text-2xl font-bold mb-6">${currentQ.q[currentLang]}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+          ${currentQ.options[currentLang].map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" class="quiz-opt-btn p-4 rounded-2xl text-left font-semibold border border-slate-200 dark:border-slate-700 hover:border-orange-500 bg-slate-50 dark:bg-obsidian-900 transition-all">
+              <span class="inline-block w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-center text-xs leading-6 mr-2 font-mono">${String.fromCharCode(65 + idx)}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const correctIdx = quizQuestions[quizStep].answer;
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-obsidian-900');
+          btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-obsidian-900');
+          btn.classList.add('bg-red-600', 'text-white', 'border-red-500');
+        }
+      });
+
+      if (selectedIdx === correctIdx) {
+        quizScore++;
+      }
+
+      setTimeout(() => {
+        quizStep++;
+        quizAnswered = false;
+        renderQuiz();
+      }, 1100);
+    }
+
+    function restartQuiz() {
+      quizStep = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const savedLang = localStorage.getItem('vw-lang') || 'uz';
+      setLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>
